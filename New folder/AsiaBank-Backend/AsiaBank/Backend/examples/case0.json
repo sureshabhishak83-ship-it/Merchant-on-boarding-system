@@ -1,0 +1,25 @@
+{
+  "data": {
+    "businessType": "Individual",
+    "businessName": "Lotus Books",
+    "businessCategory": "Retail",
+    "facilityType": "QR",
+    "businessAddress": "18 Lotus Lane, Colombo",
+    "district": "Colombo",
+    "merchantName": "Amara Perera",
+    "nic": "199512345678",
+    "residentialAddress": "42 Lotus Road, Colombo",
+    "phone": "0700000000",
+    "email": "amara@example.test",
+    "directors": [],
+    "bankName": "Sample Bank",
+    "branchName": "Colombo",
+    "accountNumber": "001234567890",
+    "accountHolder": "Amara Perera",
+    "accountType": "Savings"
+  },
+  "files": {
+    "nicDocument": "person1.png",
+    "bankDocument": "personal-bank.pdf"
+  }
+}

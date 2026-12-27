@@ -1,0 +1,116 @@
+ASIA BANK   |   Merchant services
+Windows local edition
+
+START THE FULL SYSTEM
+
+1. Extract the ZIP into a writable folder. Keep Start-AsiaBank.bat, Frontend
+   and Backend together. The complete ZIP already has everything in place.
+   If you downloaded the backend separately, place AsiaBank-Frontend.html
+   in the Frontend folder first. Keep its exact name.
+
+2. Use Windows with Python 3.12 or 3.13 and Tesseract OCR 5 with English
+   data installed. The launcher looks for tesseract.exe on PATH or in
+   C:\Program Files\Tesseract-OCR. An existing installation can be reused.
+   The first launch needs internet access to install Python packages.
+
+3. Double-click Start-AsiaBank.bat. The first time, choose an officer
+   username and a unique password of 12 to 128 characters in the terminal.
+   Password typing is hidden. Leave the terminal open while using the app.
+   The browser opens at http://127.0.0.1:8000/ automatically.
+
+4. Select Create a merchant account in the browser. For bank review, use
+   the officer login in a private browser window at the same address.
+   Alternatively, sign out before switching accounts. Refresh each view
+   after the other person acts. Stop the server with Ctrl+C.
+
+ATTACH DOCUMENTS
+
+Open Start application and choose the business type first. Use Other to
+type a different structure or payment facility. Select a category from the
+suggestions or type your own.
+
+Choose Add documents on any step. Click Choose file or drag one file into
+the matching area. The document list changes with the business type and
+number of owners. You can also upload within each step. Use Replace file,
+Remove or Preview document to check a selection. The single-file limit is
+10 MB. Images must be PNG or JPG, up to 25 megapixels. PDFs must be
+unlocked and have 1 to 5 pages. Combine both sides of an ID into one PDF.
+
+Use upright printed English text with labels and one field per line.
+The reader checks the printed fields against the form. It cannot establish
+authenticity, and handwriting or unfamiliar layouts may fail. A match
+creates a review ticket only after you accept the declaration and submit.
+The assigned officer checks the evidence and makes the final decision.
+
+QUICK TEST
+
+Choose Try a fictional example, then Individual. Under Add documents,
+replace bank proof with Backend\examples\wrong-account.jpg. Run Check
+documents and inspect the mismatch. Replace it with personal-bank.pdf
+from the same folder. Check again, accept and submit. Sign in as the
+officer and open the assigned case. Review the document previews, then
+approve, reject or send a note requesting corrections. One merchant
+account holds one application. Use a new account for a fresh test.
+
+DOCUMENT RULES FOR THIS LOCAL PROJECT
+
+Everyone supplies a merchant NIC and bank proof. For an individual, the
+account holder must be the merchant. For a sole proprietor, use the owner
+or registered business. For other structures, use the registered name.
+All non-individual types need a registration certificate and an ID for
+each owner or director. Private Limited and Public Limited also require
+Form 1, Articles of Association and a Board Resolution. These are sample
+project rules. Confirm actual requirements with a bank before a pilot.
+
+OPENING THE HTML ALONE
+
+Double-click Frontend\AsiaBank-Frontend.html in a recent Chrome or Edge
+browser. Set up the two logins. The standalone edition includes English
+OCR and a PDF reader. It can scan new uploads without installing Python,
+Tesseract or an extension. No document is sent to a cloud OCR provider.
+Check scan means required information was unclear. Expand View document
+fields and upload a clearer scan with the printed labels if necessary.
+
+Sign out and back in on the same tab to change roles. Closing or reloading
+clears the application. The two browser logins remain in that browser
+profile for this file path. For persistent storage, account management and
+server-side checks use the launcher. It has its own accounts.
+
+BANK NAME AND OCR TEST
+
+In the Individual example, select Bank account. Choose Hatton National Bank
+(HNB) under Bank name, then replace Bank proof with Backend\examples\hnb.pdf.
+The proof prints HNB and the form accepts the full bank name. Repeat with
+amana.png for Amana Bank or commercial.jpg for Commercial Bank of Ceylon.
+Selecting a different bank from the proof should block submission.
+These are generic training sheets with invented data. For banks outside
+the list, use Other and enter the printed bank name.
+
+Use Bank Name, Branch, Account Holder and Account Number as separate
+printed lines on bank proof. Both readers support clear English labels.
+The list is a convenience for data entry. It does not imply a partnership
+with the institutions or a live verification service.
+
+DATA AND TESTING
+
+Use made-up data only. The portal runs on this computer for development.
+It does not contact a bank or activate actual payments. The live local
+database and its encryption key are in Backend\private. Keep this folder
+private. Never put customer files in the publicly served examples folder.
+No passwords or existing databases are shipped in this package.
+
+The browser flows and eleven automated tests were exercised on Linux.
+The Windows batch launcher itself was not executed on Windows.
+To rerun the automated checks after setup, open a command prompt in
+Backend and run the following command.
+
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+An administrator can reset a local account from Backend after confirming
+identity. Replace USERNAME in the following command.
+
+.venv\Scripts\python.exe storage.py reset USERNAME
+
+The offline form guide works without a model. For optional local generation,
+run Ollama on this computer and set the OLLAMA_MODEL environment variable
+to the name of an installed model before starting the connected portal.
